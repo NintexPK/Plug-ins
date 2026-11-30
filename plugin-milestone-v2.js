@@ -1,7 +1,7 @@
 import { i as css, s as LitElement, y as html } from './query-assigned-elements-8a604587.js';
 
 /* =====================================================================
-   Milestones table (v2.2)
+   Milestones table (v2.3)
    Una fila por milestone: Name (texto) | Description (texto) | Type (desplegable) |
    Status (desplegable) | StartingDate (fecha) | CompletionDate (fecha).
    Valor que se guarda (updatedJson):
@@ -951,6 +951,13 @@ class NacMilestonesV2 extends LitElement {
     this.onEdit();
   }
 
+  /* Los eventos de teclado, input y change de los cuadros de la tabla no salen del control.
+     Si llegan al formulario de Nintex, este reacciona (refresca/valida) y el cuadro pierde el foco,
+     lo que obliga a escribir letra a letra. El valor solo se comunica con 'ntx-value-change'. */
+  stopEvent(e) {
+    e.stopPropagation();
+  }
+
   onKey(e) {
     if (!this.editMode) return;
     if (e.key === 'Enter' && e.target.tagName !== 'SELECT') {
@@ -1015,7 +1022,10 @@ class NacMilestonesV2 extends LitElement {
   render() {
     const ro = this.isReadOnly();
     return html`
-      <div class="nac-root" @keydown="${e => this.onKey(e)}">
+      <div class="nac-root"
+        @keydown="${e => { e.stopPropagation(); this.onKey(e); }}"
+        @keyup="${this.stopEvent}" @keypress="${this.stopEvent}"
+        @input="${this.stopEvent}" @change="${this.stopEvent}">
         <div class="top-panel">
           ${this.renderSearch()} ${this.renderToolbar(ro)}
         </div>

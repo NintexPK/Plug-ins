@@ -8,7 +8,7 @@ const config = {
     required: false,
     description: true
   },
-  version: '2.2',
+  version: '2.3',
   properties: {
     stage: {
       type: 'string',
