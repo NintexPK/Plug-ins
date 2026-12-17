@@ -17,7 +17,7 @@ const TAG = 'pk-milestones-table-v2';
 const FIELDS = [
   { key: 'Name', label: 'Milestone name', kind: 'text', xlsWidth: 30 },
   { key: 'Description', label: 'Milestone description', kind: 'text', xlsWidth: 50 },
-  { key: 'Type', label: 'Milestone type', kind: 'select', options: ['Health', 'Implementation', 'Money Step'], xlsWidth: 18 },
+  { key: 'Type', label: 'Milestone type', kind: 'select', options: ['Health', 'Implementation', 'Money Step', 'Quality', 'Production', 'Product D&I'], xlsWidth: 18 },
   { key: 'Status', label: 'Milestone status', kind: 'select', options: ['Not started', 'Started', 'Completed', 'Cancelled'], xlsWidth: 18 },
   { key: 'StartingDate', label: 'Milestone starting date', kind: 'date', xlsWidth: 22 },
   { key: 'CompletionDate', label: 'Milestone completion date', kind: 'date', xlsWidth: 24 }
